@@ -19,6 +19,7 @@ npx playwright show-report          # open HTML report
 ## Structure
 ```
 js-basics/   JavaScript fundamentals practice
+pages/       Page Object classes (one per screen)
 tests/       Playwright test specs
 ```
 
@@ -26,3 +27,4 @@ tests/       Playwright test specs
 | Day | Topic | Files |
 |-----|-------|-------|
 | 1 | JS basics (`let`/`const`), first end-to-end checkout test on saucedemo.com | `js-basics/day1-let-const.js`, `tests/payment-method.spec.js` |
+| 2 | Page Object Model: `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`; `test.describe` + `beforeEach`; negative tests | `pages/`, `tests/checkout-pom.spec.js` |
