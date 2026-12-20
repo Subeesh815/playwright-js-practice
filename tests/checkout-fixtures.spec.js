@@ -9,10 +9,21 @@ test.describe('Checkout (fixtures)', () => {
 
     await inventoryPage.addProductToCart('Sauce Labs Backpack');
     await expect(inventoryPage.cartBadge).toHaveText('1');
+    
+
+    await inventoryPage.addProductToCart('Sauce Labs Bike Light');
+    await expect(inventoryPage.cartBadge).toHaveText('2');
+
+    await inventoryPage.addProductToCart('Sauce Labs Fleece Jacket');
+    await expect(inventoryPage.cartBadge).toHaveText('3');
 
     await inventoryPage.openCart();
-    await expect(cartPage.cartItems).toHaveCount(1);
-    await expect(cartPage.cartItems).toContainText('Sauce Labs Backpack');
+    await expect(cartPage.cartItems).toHaveCount(3);
+   await expect(cartPage.cartItems).toContainText([
+  'Sauce Labs Backpack',
+  'Sauce Labs Bike Light',
+  'Sauce Labs Fleece Jacket',
+]);
     await cartPage.checkout();
 
     await checkoutPage.fillCustomerInfo({ firstName: 'Subeesh', lastName: 'Kumar', postalCode: '641001' });
