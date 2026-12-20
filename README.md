@@ -18,6 +18,7 @@ npx playwright show-report          # open HTML report
 
 ## Structure
 ```
+fixtures/    Custom Playwright fixtures (page objects injected into tests)
 js-basics/   JavaScript fundamentals practice
 pages/       Page Object classes (one per screen)
 tests/       Playwright test specs
@@ -28,3 +29,4 @@ tests/       Playwright test specs
 |-----|-------|-------|
 | 1 | JS basics (`let`/`const`), first end-to-end checkout test on saucedemo.com | `js-basics/day1-let-const.js`, `tests/payment-method.spec.js` |
 | 2 | Page Object Model: `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`; `test.describe` + `beforeEach`; negative tests | `pages/`, `tests/checkout-pom.spec.js` |
+| 3 | Custom fixtures with `test.extend` (page objects + `loggedIn` setup fixture); select product by name with `filter({ hasText })` | `fixtures/test.js`, `tests/checkout-fixtures.spec.js` |

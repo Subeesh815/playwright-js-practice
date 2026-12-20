@@ -17,6 +17,19 @@ export class InventoryPage {
     await this.addToCartButtons.first().click();
   }
 
+  /**
+   * Adds a specific product, so the test doesn't depend on sort order.
+   * filter({ hasText }) narrows to the one product card, then we find its button inside it.
+   * @param {string} productName e.g. 'Sauce Labs Backpack'
+   */
+  async addProductToCart(productName) {
+    await this.page
+      .locator('[data-test="inventory-item"]')
+      .filter({ hasText: productName })
+      .getByRole('button', { name: 'Add to cart' })
+      .click();
+  }
+
   async openCart() {
     await this.cartLink.click();
   }
