@@ -50,7 +50,8 @@ export const test = base.extend({
   // A fixture can depend on another fixture (here: loginPage).
   // It gives no value back; asking for it just means "start this test logged in".
   loggedIn: async ({ loginPage }, use) => {
-    await loginPage.login('standard_user', 'secret_sauce');
+    // Credentials come from .env (loaded in playwright.config.js), not hardcoded
+    await loginPage.login(process.env.STANDARD_USER ?? '', process.env.PASSWORD ?? '');
     await use();
     // teardown example: nothing to clean up here, but e.g. you could delete
     // test data created through an API.
