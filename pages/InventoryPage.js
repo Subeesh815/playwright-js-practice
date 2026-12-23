@@ -13,6 +13,11 @@ export class InventoryPage {
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
   }
 
+  // Open the products page directly (only works when already logged in, e.g. via storageState)
+  async goto() {
+    await this.page.goto('/inventory.html');
+  }
+
   async addFirstProductToCart() {
     await this.addToCartButtons.first().click();
   }
@@ -32,5 +37,11 @@ export class InventoryPage {
 
   async openCart() {
     await this.cartLink.click();
+    // saucedemo is a single-page app: the URL changes to /cart.html INSTANTLY, but the cart
+    // is drawn a moment later. Both pages use data-test="inventory-item", so without this
+    // wait the next step can see the 6 products instead of the cart items.
+    // waitForURL is NOT enough here - wait for something that only the cart page has.
+    await this.page.waitForURL('**/cart.html');
+    await this.title.filter({ hasText: 'Your Cart' }).waitFor();
   }
 }

@@ -22,5 +22,12 @@
     "username": "no_such_user",
     "password": "secret_sauce",
     "error": "Epic sadface: Username and password do not match any user in this service"
+  },
+
+  {
+    "case": "empty user and password",
+    "username": "",
+    "password": "",
+    "error": "Epic sadface: Username is required"
   }
 ]

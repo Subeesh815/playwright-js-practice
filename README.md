@@ -33,3 +33,4 @@ tests/       Playwright test specs
 | 2 | Page Object Model: `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`; `test.describe` + `beforeEach`; negative tests | `pages/`, `tests/checkout-pom.spec.js` |
 | 3 | Custom fixtures with `test.extend` (page objects + `loggedIn` setup fixture); select product by name with `filter({ hasText })` | `fixtures/test.js`, `tests/checkout-fixtures.spec.js` |
 | 4 | Test data & config: `.env` + `dotenv` for credentials, `baseURL`, JSON test data, data-driven tests (loop over rows) | `.env.example`, `test-data/`, `tests/login-data-driven.spec.js` |
+| 5 | Login once with `storageState`: setup project + `dependencies`, `test.use({ storageState })`; fixed a SPA race (URL changes before the page renders) | `tests/auth.setup.js`, `tests/cart-storage-state.spec.js` |

@@ -10,6 +10,9 @@ import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 
+// Day 5: where auth.setup.js saves the logged-in session (folder is in .gitignore)
+export const STORAGE_STATE = 'playwright/.auth/user.json';
+
 /**
  * @typedef {{
  *   loginPage: LoginPage,
@@ -52,6 +55,7 @@ export const test = base.extend({
   loggedIn: async ({ loginPage }, use) => {
     // Credentials come from .env (loaded in playwright.config.js), not hardcoded
     await loginPage.login(process.env.STANDARD_USER ?? '', process.env.PASSWORD ?? '');
+    await expect(loginPage.page, 'Login failed - check STANDARD_USER / PASSWORD in .env').toHaveURL(/inventory/);
     await use();
     // teardown example: nothing to clean up here, but e.g. you could delete
     // test data created through an API.
